@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Employee Performance Rating" icon-name="standard:employee">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_medium">
+                Please provide your rating for this employee's performance.
+            </p>
+            <lightning-combobox
+                label="Overall Rating"
+                value={overallRating}
+                placeholder="Select an Overall Rating"
+                options={overallRatingOptions}
+                onchange={handleOverallRatingChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Section Rating"
+                value={sectionRating}
+                placeholder="Select a Section Rating"
+                options={sectionRatingOptions}
+                onchange={handleSectionRatingChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-textarea
+                label="Notes"
+                value={notes}
+                placeholder="Add detailed notes here..."
+                onchange={handleNotesChange}
+                class="slds-m-bottom_small">
+            </lightning-textarea>
+
+            <div class="slds-text-align_right slds-m-top_large">
+                <lightning-button
+                    label="Save Rating"
+                    onclick={handleSave}
+                    variant="brand">
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

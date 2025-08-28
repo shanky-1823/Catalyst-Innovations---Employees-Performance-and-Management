@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <description>Screen Flow for managers to rate employee performance using a custom LWC.</description>
+    <label>Performance Rating Flow</label>
+    <processType>Flow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_Employee_Record</targetReference>
+        </connector>
+    </start>
+    <recordLookups>
+        <name>Get_Employee_Record</name>
+        <label>Get Employee Record</label>
+        <object>Employee__c</object>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Rate_Employee_Performance_Screen</name>
+        <label>Rate Employee Performance</label>
+        <fields>
+            <name>Rating_LWC</name>
+            <extensionName>c:managerPerformanceRating</extensionName>
+            <fieldType>Component</fieldType>
+            <inputParameters>
+                <name>employeeId</name>
+                <value>
+                    <elementReference>recordId</elementReference>
+                </value>
+            </inputParameters>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

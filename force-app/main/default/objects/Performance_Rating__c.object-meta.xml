@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <label>Performance Rating</label>
+    <nameField>
+        <label>Rating Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>PR-{00000}</displayFormat>
+    </nameField>
+    <pluralLabel>Performance Ratings</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Employee__c</fullName>
+        <description>The employee being rated.</description>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <externalId>false</externalId>
+        <label>Employee</label>
+        <referenceTo>Employee__c</referenceTo>
+        <relationshipLabel>Performance Ratings</relationshipLabel>
+        <relationshipName>Performance_Ratings</relationshipName>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Overall_Rating__c</fullName>
+        <description>The manager's overall rating for the employee's performance.</description>
+        <externalId>false</externalId>
+        <label>Overall Rating</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Not at all met Expectations</fullName>
+                    <default>false</default>
+                    <label>Not at all met Expectations</label>
+                </value>
+                <value>
+                    <fullName>Below Expectations</fullName>
+                    <default>false</default>
+                    <label>Below Expectations</label>
+                </value>
+                <value>
+                    <fullName>Met Expectation/Satisfactory</fullName>
+                    <default>false</default>
+                    <label>Met Expectation/Satisfactory</label>
+                </value>
+                <value>
+                    <fullName>Met Expectations</fullName>
+                    <default>false</default>
+                    <label>Met Expectations</label>
+                </value>
+                <value>
+                    <fullName>Exceeds Expectations</fullName>
+                    <default>false</default>
+                    <label>Exceeds Expectations</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Notes__c</fullName>
+        <description>Detailed notes and comments from the manager about the performance.</description>
+        <externalId>false</externalId>
+        <label>Notes</label>
+        <length>32768</length>
+        <type>LongTextArea</type>
+        <visibleLines>10</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Section_Rating__c</fullName>
+        <description>Individual KPI ratings based on a Successful/Unsuccessful scale.</description>
+        <externalId>false</externalId>
+        <label>Section Rating</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Successful</fullName>
+                    <default>false</default>
+                    <label>Successful</label>
+                </value>
+                <value>
+                    <fullName>Unsuccessful</fullName>
+                    <default>false</default>
+                    <label>Unsuccessful</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+</CustomObject>

@@ -1,0 +1,112 @@
+<template>
+    <lightning-card title="My Performance and Development" icon-name="standard:employee">
+        <template if:true={isDataLoaded}>
+            <div class="slds-p-around_medium">
+                <!-- View Mode -->
+                <template if:true={isViewMode}>
+                    <div class="slds-text-align_right slds-m-bottom_medium">
+                        <lightning-button label="Add New KPI" icon-name="utility:add" onclick={handleAddKpi}></lightning-button>
+                    </div>
+
+                    <!-- KPI Section -->
+                    <lightning-card title="My Key Performance Indicators (KPIs)" icon-name="standard:goals">
+                        <div class="slds-p-around_small">
+                            <template if:true={kpis}>
+                                <template for:each={kpis} for:item="kpi">
+                                    <div key={kpi.Id} class="slds-box slds-m-bottom_small">
+                                        <div class="slds-grid slds-grid_align-spread slds-wrap">
+                                            <div class="slds-col slds-size_11-of-12">
+                                                <p class="slds-text-heading_small slds-truncate">{kpi.Name}</p>
+                                                <p><b>Goal:</b> {kpi.Goal__c}</p>
+                                                <p><b>Status:</b> {kpi.Status__c}</p>
+                                                <p><b>Due Date:</b> {kpi.Due_Date__c}</p>
+                                                <p><b>Notes:</b> {kpi.Notes__c}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-12 slds-text-align_right">
+                                                <lightning-button-icon
+                                                    icon-name="utility:edit"
+                                                    alternative-text="Edit"
+                                                    title="Edit KPI"
+                                                    data-id={kpi.Id}
+                                                    onclick={handleEditKpi}>
+                                                </lightning-button-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={kpis}>
+                                <p class="slds-text-align_center slds-text-color_weak">No KPIs found. Click 'Add New KPI' to create one.</p>
+                            </template>
+                        </div>
+                    </lightning-card>
+
+                    <!-- Career Plan Section -->
+                    <lightning-card title="My Career Plan" icon-name="standard:custom" class="slds-m-top_medium">
+                        <div class="slds-p-around_small">
+                            <template if:true={careerPlans}>
+                                <template for:each={careerPlans} for:item="plan">
+                                    <div key={plan.Id} class="slds-box slds-m-bottom_small">
+                                        <p class="slds-text-heading_small slds-truncate">{plan.Name}</p>
+                                        <p><b>Goal:</b> {plan.Goal__c}</p>
+                                        <p><b>Status:</b> {plan.Status__c}</p>
+                                        <p><b>Timeline:</b> {plan.Start_Date__c} to {plan.End_Date__c}</p>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={careerPlans}>
+                                <p class="slds-text-align_center slds-text-color_weak">No Career Plans found.</p>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </template>
+
+                <!-- Create/Edit Mode -->
+                <template if:true={isCreateMode} >
+                    <lightning-card title="Add New KPI" icon-name="utility:add">
+                        <div class="slds-p-around_small">
+                            <p class="slds-text-align_center slds-m-bottom_medium">Use this form to add a new Key Performance Indicator.</p>
+                            <lightning-input data-id="Name" label="KPI Name" value={currentKpi.Name} onchange={handleInputChange}></lightning-input>
+                            <lightning-textarea data-id="Goal__c" label="Goal" value={currentKpi.Goal__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-textarea>
+                            <lightning-input data-id="Status__c" label="Status" value={currentKpi.Status__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-input>
+                            <lightning-input type="date" data-id="Due_Date__c" label="Due Date" value={currentKpi.Due_Date__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-input>
+                            <lightning-textarea data-id="Notes__c" label="Notes" value={currentKpi.Notes__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-textarea>
+                        </div>
+                        <div class="slds-m-top_medium slds-text-align_right">
+                            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+                            <lightning-button label="Save KPI" variant="brand" onclick={handleSaveKpi}></lightning-button>
+                        </div>
+                    </lightning-card>
+                </template>
+
+                <template if:true={isEditMode}>
+                    <lightning-card title="Edit KPI" icon-name="utility:edit">
+                        <div class="slds-p-around_small">
+                             <p class="slds-text-align_center slds-m-bottom_medium">Make changes to the selected KPI below.</p>
+                            <lightning-input data-id="Name" label="KPI Name" value={currentKpi.Name} onchange={handleInputChange}></lightning-input>
+                            <lightning-textarea data-id="Goal__c" label="Goal" value={currentKpi.Goal__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-textarea>
+                            <lightning-input data-id="Status__c" label="Status" value={currentKpi.Status__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-input>
+                            <lightning-input type="date" data-id="Due_Date__c" label="Due Date" value={currentKpi.Due_Date__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-input>
+                            <lightning-textarea data-id="Notes__c" label="Notes" value={currentKpi.Notes__c} onchange={handleInputChange} class="slds-m-top_small"></lightning-textarea>
+                        </div>
+                        <div class="slds-m-top_medium slds-text-align_right">
+                            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+                            <lightning-button label="Save Changes" variant="brand" onclick={handleSaveKpi}></lightning-button>
+                        </div>
+                    </lightning-card>
+                </template>
+
+            </div>
+        </template>
+        <template if:true={error}>
+            <div class="slds-m-around_medium">
+                <p class="slds-text-align_center slds-text-color_error">Error: {error.message}</p>
+            </div>
+        </template>
+        <template if:false={isDataLoaded}>
+            <div class="slds-m-around_medium">
+                <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+            </div>
+        </template>
+    </lightning-card>
+</template>

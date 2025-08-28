@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <description>Scheduled Flow to send email notifications to employees and managers for upcoming KPI due dates.</description>
+    <label>KPI Due Date Notification</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <scheduledPaths>
+            <name>Daily_Scheduled_Path</name>
+            <schedule>
+                <frequency>Daily</frequency>
+                <startTime>02:00:00.000Z</startTime>
+            </schedule>
+            <connector>
+                <targetReference>Find_KPIs_Due_in_10_Days</targetReference>
+            </connector>
+        </scheduledPaths>
+    </start>
+    <actionCalls>
+        <name>Send_Notification_Email</name>
+        <label>Send Notification Email</label>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Loop_Through_KPIs.Employee__r.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subject</name>
+            <value>
+                <stringValue>Action Required: Your KPI is due soon!</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <stringValue>Hello {!Loop_Through_KPIs.Employee__r.Name}, This is a reminder that your KPI &quot;{!Loop_Through_KPIs.Name}&quot; is due in 10 days on {!Loop_Through_KPIs.Due_Date__c}. Please update its status and progress accordingly.</stringValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <loops>
+        <name>Loop_Through_KPIs</name>
+        <label>Loop Through KPIs</label>
+        <collectionOrLoopVariable>Find_KPIs_Due_in_10_Days</collectionOrLoopVariable>
+        <actionCalls>
+            <name>Send_Notification_Email</name>
+            <label>Send Notification Email</label>
+            <actionName>emailSimple</actionName>
+            <actionType>emailSimple</actionType>
+            <inputParameters>
+                <name>emailAddresses</name>
+                <value>
+                    <elementReference>Loop_Through_KPIs.Employee__r.Email</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>subject</name>
+                <value>
+                    <stringValue>Action Required: Your KPI is due soon!</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>emailBody</name>
+                <value>
+                    <stringValue>Hello {!Loop_Through_KPIs.Employee__r.Name}, This is a reminder that your KPI &quot;{!Loop_Through_KPIs.Name}&quot; is due in 10 days on {!Loop_Through_KPIs.Due_Date__c}. Please update its status and progress accordingly.</stringValue>
+                </value>
+            </inputParameters>
+        </actionCalls>
+        <actionCalls>
+            <name>Send_Manager_Notification_Email</name>
+            <label>Send Manager Notification Email</label>
+            <actionName>emailSimple</actionName>
+            <actionType>emailSimple</actionType>
+            <inputParameters>
+                <name>emailAddresses</name>
+                <value>
+                    <elementReference>Loop_Through_KPIs.Employee__r.Manager__r.Email</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>subject</name>
+                <value>
+                    <stringValue>Reminder: KPI due for your employee {!Loop_Through_KPIs.Employee__r.Name}</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>emailBody</name>
+                <value>
+                    <stringValue>Hello {!Loop_Through_KPIs.Employee__r.Manager__r.Name}, This is a reminder that the KPI for your employee {!Loop_Through_KPIs.Employee__r.Name} is due on {!Loop_Through_KPIs.Due_Date__c}.</stringValue>
+                </value>
+            </inputParameters>
+        </actionCalls>
+    </loops>
+    <recordLookups>
+        <name>Find_KPIs_Due_in_10_Days</name>
+        <label>Find KPIs Due in 10 Days</label>
+        <object>KPI__c</object>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Due_Date__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Date_10_Days_From_Now</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <variables>
+        <name>Date_10_Days_From_Now</name>
+        <dataType>Date</dataType>
+        <value>
+            <elementReference>ADD(TODAY(), 10)</elementReference>
+        </value>
+    </variables>
+</Flow>

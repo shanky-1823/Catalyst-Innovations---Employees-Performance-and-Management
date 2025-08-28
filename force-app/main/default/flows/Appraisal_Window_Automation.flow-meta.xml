@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <description>Scheduled Flow to send emails and create tasks for the annual appraisal window.</description>
+    <label>Appraisal Window Automation</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <scheduledPaths>
+            <name>Annual_Appraisal_Notification</name>
+            <schedule>
+                <frequency>Yearly</frequency>
+                <startDate>2025-10-01</startDate>
+                <startTime>08:00:00.000Z</startTime>
+            </schedule>
+            <connector>
+                <targetReference>Get_All_Employees</targetReference>
+            </connector>
+        </scheduledPaths>
+    </start>
+    <loops>
+        <name>Loop_Employees</name>
+        <label>Loop Employees</label>
+        <collectionOrLoopVariable>Get_All_Employees</collectionOrLoopVariable>
+        <actionCalls>
+            <name>Send_Appraisal_Email_to_Employee</name>
+            <label>Send Appraisal Email to Employee</label>
+            <actionName>emailSimple</actionName>
+            <actionType>emailSimple</actionType>
+            <inputParameters>
+                <name>emailAddresses</name>
+                <value>
+                    <elementReference>Loop_Employees.Email__c</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>subject</name>
+                <value>
+                    <stringValue>It's Time for Your Annual Performance Appraisal</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>emailBody</name>
+                <value>
+                    <stringValue>Hello {!Loop_Employees.Name}, It's time for your annual performance appraisal. Please work with your manager to schedule a meeting to discuss your performance. A task has been created for you both.</stringValue>
+                </value>
+            </inputParameters>
+        </actionCalls>
+        <actionCalls>
+            <name>Send_Appraisal_Email_to_Manager</name>
+            <label>Send Appraisal Email to Manager</label>
+            <actionName>emailSimple</actionName>
+            <actionType>emailSimple</actionType>
+            <inputParameters>
+                <name>emailAddresses</name>
+                <value>
+                    <elementReference>Loop_Employees.Manager__r.Email__c</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>subject</name>
+                <value>
+                    <stringValue>Reminder: Time to schedule an appraisal with your employee {!Loop_Employees.Name}</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>emailBody</name>
+                <value>
+                    <stringValue>Hello {!Loop_Employees.Manager__r.Name}, The appraisal window is open. A task has been created for you and {!Loop_Employees.Name} to schedule your performance discussion. Please complete this task within the appraisal window.</stringValue>
+                </value>
+            </inputParameters>
+        </actionCalls>
+        <recordCreates>
+            <name>Create_Appraisal_Task</name>
+            <label>Create Appraisal Task</label>
+            <object>Task</object>
+            <inputAssignments>
+                <field>Subject</field>
+                <value>
+                    <stringValue>Schedule Performance Appraisal with {!Loop_Employees.Name}</stringValue>
+                </value>
+            </inputAssignments>
+            <inputAssignments>
+                <field>WhatId</field>
+                <value>
+                    <elementReference>Loop_Employees.Id</elementReference>
+                </value>
+            </inputAssignments>
+            <inputAssignments>
+                <field>OwnerId</field>
+                <value>
+                    <elementReference>Loop_Employees.Manager__c</elementReference>
+                </value>
+            </inputAssignments>
+        </recordCreates>
+    </loops>
+    <recordLookups>
+        <name>Get_All_Employees</name>
+        <label>Get All Employees</label>
+        <object>Employee__c</object>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+</Flow>

@@ -12,7 +12,7 @@
     <fields>
         <fullName>Employee__c</fullName>
         <description>The employee whose attendance is being tracked.</description>
-        <deleteConstraint>SetNull</deleteConstraint>
+        <deleteConstraint>Restrict</deleteConstraint>
         <externalId>false</externalId>
         <label>Employee</label>
         <referenceTo>Employee__c</referenceTo>

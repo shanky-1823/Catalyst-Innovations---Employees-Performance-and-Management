@@ -6,6 +6,7 @@ import savePerformanceRating from '@salesforce/apex/PerformanceController.savePe
 
 export default class ManagerPerformanceRating extends LightningElement {
     @api employeeId;
+    @api employeeName;
     overallRating;
     sectionRating;
     notes = '';

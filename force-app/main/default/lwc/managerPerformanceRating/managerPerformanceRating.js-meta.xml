@@ -4,6 +4,7 @@
     <isExposed>true</isExposed>
     <targets>
         <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
         <target>lightning__FlowScreen</target>
     </targets>
     <targetConfigs>
@@ -13,7 +14,7 @@
             </objects>
         </targetConfig>
         <targetConfig targets="lightning__FlowScreen">
-            <property name="recordId" type="String" label="Record Id (Employee__c)" required="true" />
+            <property name="employeeId" type="String" label="Record Id (Employee__c)" required="true" />
             <property name="employeeName" type="String" label="Employee Name" />
         </targetConfig>
     </targetConfigs>
